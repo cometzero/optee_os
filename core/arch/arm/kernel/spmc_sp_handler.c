@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-2-Clause
 /*
- * Copyright (c) 2021-2024, Arm Limited
+ * Copyright (c) 2021-2025, Arm Limited
  */
 #include <assert.h>
 #include <io.h>
@@ -10,6 +10,7 @@
 #include <kernel/spmc_sp_handler.h>
 #include <kernel/tee_misc.h>
 #include <kernel/thread_private.h>
+#include <kernel/thread_spmc.h>
 #include <mm/mobj.h>
 #include <mm/sp_mem.h>
 #include <mm/vm.h>
@@ -1283,7 +1284,15 @@ void spmc_sp_msg_handler(struct thread_smc_1_2_regs *args,
 		case FFA_MSG_SEND_DIRECT_REQ_64:
 #endif
 		case FFA_MSG_SEND_DIRECT_REQ_32:
-			caller_sp = ffa_handle_sp_direct_req(args, caller_sp);
+			struct spmc_lsp_desc *lsp =
+			spmc_find_lsp_by_sp_id(FFA_DST(args->a1));
+
+			if (lsp) {
+				lsp->direct_req(args);
+			} else {
+				caller_sp =
+				ffa_handle_sp_direct_req(args, caller_sp);
+			}
 			break;
 #ifdef ARM64
 		case FFA_MSG_SEND_DIRECT_RESP_64:
