@@ -34,7 +34,11 @@ CFG_RISCV_IMSIC ?= n
 
 # Console device
 CFG_RISCV_SBI_CONSOLE ?= n
+ifeq ($(CFG_RISCV_SBI_CONSOLE),y)
+CFG_16550_UART ?= n
+else
 CFG_16550_UART ?= y
+endif
 
 $(call force,CFG_RISCV_M_MODE,n)
 $(call force,CFG_RISCV_S_MODE,y)
@@ -47,6 +51,6 @@ CFG_RISCV_WITH_M_MODE_SM ?= y
 supported-ta-targets = ta_rv64
 
 # Memory layout flags
-CFG_TDDRAM_START ?= 0x8e000000
-CFG_TDDRAM_SIZE  ?= 0x00f00000
+CFG_TDDRAM_START ?= 0xf1000000
+CFG_TDDRAM_SIZE  ?= 0x01000000
 CFG_TEE_RAM_VA_SIZE ?= 0x00200000
