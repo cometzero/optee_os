@@ -21,11 +21,16 @@
 #define DRAM1_SIZE			SIZE_2G
 
 /* UART constants */
+#if defined(CFG_RDASPEN_FPGA)
+#define UART_BAUDRATE			38400
+#define CONSOLE_UART_CLK_IN_HZ		UL(10000000)
+#else
 #define UART_BAUDRATE			115200
+#define CONSOLE_UART_CLK_IN_HZ		UL(24000000)
+#endif
 #define CONSOLE_BAUDRATE		UART_BAUDRATE
 #define UART1_BASE			UL(0x1a410000)
 #define CONSOLE_UART_BASE		UART1_BASE
-#define CONSOLE_UART_CLK_IN_HZ		UL(24000000)
 
 /* GIC related constants */
 #define GICD_BASE			UL(0x20000000)
